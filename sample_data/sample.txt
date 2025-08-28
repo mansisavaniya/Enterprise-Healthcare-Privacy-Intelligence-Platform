@@ -1,0 +1,4 @@
+
+Patient Jane Smith DOB 01/27/1978 MR123456 discharged on Mar 02, 2024.
+Phone: +1-415-555-1212, Email: jane@example.com, Address: 123 Main Street
+NPI 1234567890, Insurance ABC123456789

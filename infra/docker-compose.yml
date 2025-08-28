@@ -1,0 +1,23 @@
+
+version: "3.9"
+services:
+  api:
+    build:
+      context: ../services/api
+      dockerfile: Dockerfile
+    ports: ["8000:8000"]
+    environment:
+      - HMAC_SECRET=dev-secret-change-me
+      - DP_EPSILON_START=3.0
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/ehpip
+    depends_on: [redis, db]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=ehpip
+    ports: ["5432:5432"]
